@@ -20,11 +20,11 @@
 Your headset is plugged into your MacBook Pro, but your meeting is on your MacBook Air. Leave the headset where it is. Run VoxLink on both Macs and select **BlackHole 2ch** in the meeting app. Audio travels over direct Wi-Fi or your local network.
 
 <p align="center">
-  <img src="docs/sender.png" alt="VoxLink sender showing active microphone, network and pause controls" width="350">
-  <img src="docs/receiver.png" alt="VoxLink receiver showing route, buffer presets and recovery controls" width="350">
+  <img src="docs/sender-console.png" alt="VoxLink sender console with microphone, sharing and login settings" width="380" align="top">
+  <img src="docs/receiver-console.png" alt="VoxLink receiver console with connection, audio buffer and speech recovery settings" width="380" align="top">
 </p>
 
-*Sender and receiver menu bar panels with sample data.*
+*Sender and receiver consoles with sample devices and audio readings.*
 
 ## Get started
 
