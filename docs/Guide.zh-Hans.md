@@ -6,6 +6,13 @@
 
 **[下载 Mac 安装包](https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg)** · [版本说明和校验值](https://github.com/chxzs/VoxLink/releases/latest) · [返回项目首页](../README.md)
 
+<p align="center">
+  <img src="sender-console.zh-Hans.png" alt="共享端控制台，显示正在共享的麦克风、配对设备和断线保护" width="380" align="top">
+  <img src="receiver-console.zh-Hans.png" alt="接收端控制台，显示连接偏好、音频缓冲和自动重连设置" width="380" align="top">
+</p>
+
+*MacBook Pro 通过 EarPods 采音，MacBook Air 接收音频并通过 BlackHole 2ch 提供给应用。图中设备名和读数为示例。*
+
 ## 安装与首次使用
 
 两台电脑都需要 Apple 芯片和 macOS 14 或更新版本。下载版无需安装 Xcode 或 Homebrew。只有接收端需要另装 [BlackHole 2ch](https://existential.audio/blackhole/) 虚拟音频驱动。
