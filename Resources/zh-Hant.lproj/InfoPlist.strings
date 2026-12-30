@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "尋找附近的 VoxLink，僅在兩台裝置確認配對後傳送音訊。";
+"NSMicrophoneUsageDescription" = "將麥克風音訊傳送至已配對的接收端。";

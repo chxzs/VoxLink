@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Discover nearby Macs running VoxLink. Audio is sent only after both Macs confirm pairing.";
+"NSMicrophoneUsageDescription" = "Share microphone audio with your paired Mac.";
