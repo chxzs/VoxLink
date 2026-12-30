@@ -6,7 +6,8 @@
 <p align="center"><strong>Use the microphone on one Mac as the input on another.</strong><br>把一台 Mac 的麦克风，变成另一台 Mac 的音频输入。</p>
 <p align="center">
   <a href="https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg"><strong>Download for Mac · 下载安装包</strong></a>
-  ｜ <a href="docs/Guide.zh-Hans.md">中文指南</a>
+  ｜ <a href="docs/Guide.zh-Hans.md">简体中文指南</a>
+  ｜ <a href="docs/Guide.zh-Hant.md">繁體中文指南</a>
   ｜ <a href="https://github.com/chxzs/VoxLink/releases/latest">Release notes &amp; SHA-256</a>
 </p>
 

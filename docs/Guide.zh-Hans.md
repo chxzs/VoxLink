@@ -1,5 +1,7 @@
 # VoxLink 使用指南
 
+简体中文 · [繁體中文](Guide.zh-Hant.md) · [English](../README.md)
+
 耳机插在 MacBook Pro 上，会议却在 MacBook Air 上开？两台 Mac 都装上 VoxLink，就能在 Air 上使用 Pro 的麦克风。声音通过 Wi-Fi 直连或局域网传输，无需注册账号。
 
 **[下载 Mac 安装包](https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg)** · [版本说明和校验值](https://github.com/chxzs/VoxLink/releases/latest) · [返回项目首页](../README.md)
