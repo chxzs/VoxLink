@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build
+swiftc tests/routing/main.swift AudioRouting.swift -o build/Routing
+build/Routing
 swiftc tests/preferences/main.swift BufferMode.swift -o build/Settings
 build/Settings
 bash tests/language/run.sh

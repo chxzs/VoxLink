@@ -2,42 +2,54 @@
   <img src="docs/icon.png" alt="" width="96">
 </p>
 
-# VoxLink
-
-Share a microphone between two Macs. Plug a headset into one Mac and use it for calls or dictation on the other. The same menu bar app runs on both. No account or cloud relay is required.
-
-[简体中文使用指南](docs/Guide.zh-Hans.md) · [Windows 端开发计划](docs/Windows.zh-Hans.md) · [Apache 2.0](LICENSE)
-
+<h1 align="center">VoxLink</h1>
+<p align="center"><strong>Use the microphone on one Mac as the input on another.</strong><br>把一台 Mac 的麦克风，变成另一台 Mac 的音频输入。</p>
 <p align="center">
-  <img src="docs/sender.png" alt="Sender sharing a microphone" width="350" valign="top">
-  <img src="docs/receiver.png" alt="Receiver with connection and buffering controls" width="350" valign="top">
+  <a href="https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg"><strong>Download for Mac · 下载安装包</strong></a>
+  ｜ <a href="docs/Guide.zh-Hans.md">中文指南</a>
+  ｜ <a href="https://github.com/chxzs/VoxLink/releases/latest">Release notes &amp; SHA-256</a>
 </p>
 
-*The screenshots use example devices and simulated network readings.*
+**Apple silicon · macOS 14+** · [BlackHole 2ch](https://existential.audio/blackhole/) required on the receiving Mac only. No account, server or command-line tools needed.
 
-## How it works
+> This download is locally signed and **not notarized by Apple**. macOS may block it on first launch. Review [Apple’s safety guidance](https://support.apple.com/en-us/102445) before opening it.
+>
+> 仅支持 Apple 芯片的 Mac。接收端需另装 BlackHole 2ch。本版未经 Apple 公证，首次打开可能被系统拦截。请先核对下载来源和校验值，参阅 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。
 
-- **Sender** captures a built-in, USB or headset microphone. You can select the input from either Mac after pairing.
-- **Receiver** sends audio to BlackHole 2ch. Select it as the microphone in your call or dictation app.
-- **Connection** can use peer-to-peer Wi-Fi, the local network, or automatically compare both routes. The menu shows the active route, estimated audio delay, jitter and peak level.
-- **Buffering** offers three presets. Optional speech recovery holds up to 60 seconds in memory during a dropout. Replaying buffered audio can add delay.
+Your headset is plugged into your MacBook Pro, but your meeting is on your MacBook Air. Leave the headset where it is. Run VoxLink on both Macs and select **BlackHole 2ch** in the meeting app. Audio travels over direct Wi-Fi or your local network.
 
-The interface supports English, Simplified Chinese and Traditional Chinese. Use the globe on the pairing screen or at the bottom of the console to override the system language on either Mac.
+<p align="center">
+  <img src="docs/sender.png" alt="VoxLink sender showing active microphone, network and pause controls" width="350">
+  <img src="docs/receiver.png" alt="VoxLink receiver showing route, buffer presets and recovery controls" width="350">
+</p>
 
-## Build and pair
+*Sender and receiver menu bar panels with sample data.*
 
-This source build targets Apple silicon Macs running macOS 14 or later. Use the Swift toolchain and macOS 26 SDK from Xcode 26 or its command line tools. Windows support is planned.
+## Get started
 
-1. On the **receiver**, install [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole) and [switchaudio-osx](https://github.com/deweller/switchaudio-osx) separately. The receiver currently expects `/opt/homebrew/bin/SwitchAudioSource`. With Homebrew, run `brew install switchaudio-osx`.
-2. Build on each Mac from the repository root.
+1. **Both Macs** — [Download the DMG](https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg), open it and drag VoxLink to Applications. Eject the disk image.
+2. **Receiver only** — Install [BlackHole 2ch](https://existential.audio/blackhole/). Check that it appears in System Settings → Sound → Input. Choose the two-channel edition.
+3. **Pair** — Open VoxLink on both Macs. Choose **Share Microphone** on the Mac with the mic and **Receive Audio** on the other. Select the matching device ID. Confirm only if you recognize the other Mac and the six digits match on both screens. Grant microphone and local network access when prompted.
+4. **Use your mic** — Choose **BlackHole 2ch** as the input in your call or dictation app. Speak into the sender’s mic and check the input meter on the receiver.
 
-   ```sh
-   bash build.sh
-   ```
+To update, quit VoxLink on both Macs and replace the app in its existing location. Keep your pairing data in place. The menu bar icon opens controls even when the console is closed.
 
-3. Quit any running copy. Move `build/VoxLink.app` into Applications and open it. Allow local network and microphone access when prompted. The build is signed locally. macOS may ask for permission again after a rebuild.
-4. Choose **Share Microphone** on the sender and **Receive Audio** on the receiver. Select the matching device ID. Compare the six digits on both Macs and confirm only if they match and you recognize the other device.
-5. Select **BlackHole 2ch** in the receiving app. The receiver can also switch your system input and attempt to restore it on disconnect.
+## Choose a setup
+
+| Use case | Suggested settings | What to expect |
+| --- | --- | --- |
+| Calls on a stable network | Auto + Fast | Shorter buffer, more sensitive to jitter |
+| Everyday dictation | Auto + Balanced | Buffer adjusts to changing network conditions |
+| Longer voice notes | Balanced + Preserve speech | Up to 60 seconds of in-memory recovery during dropouts. Replay adds delay |
+| Devices on a managed network | LAN Only | Uses the local network without attempting peer-to-peer Wi-Fi |
+
+You can select the sender’s built-in, USB or headset microphone from either Mac. The menu shows the active route, estimated audio latency, jitter and peak level. Use the globe in the console to choose English, 简体中文 or 繁體中文.
+
+## Troubleshooting
+
+- **No sound in one app** — Check its own input selector. Some apps keep their previous microphone after the system input changes.
+- **The other Mac is missing** — Check local network access on both Macs. Try the same local network and allow the devices to communicate.
+- **Words arrive late** — Check the route and buffer settings. Audio delay excludes the time a speech recognition service takes to return text.
 
 ## Privacy and control
 
@@ -49,12 +61,20 @@ Audio uses authenticated encryption. Paired Macs exchange their computer names a
 
 ## Development
 
+Build from source on Apple silicon using the Swift toolchain and macOS 26 SDK in Xcode 26. The app targets macOS 14 or later.
+
+```sh
+bash build.sh           # build/VoxLink.app
+bash tests/check.sh     # Swift and Python 3
+bash packaging/dmg.sh   # build/release/<version>/, local signing only
+```
+
 The app uses SwiftUI, AppKit, Core Audio, Network and CryptoKit. The receiver is a separate helper bundled with the app.
 
 | Area | Files |
 | --- | --- |
 | Discovery, pairing and control | `Routes.swift`, `Pairing.swift`, `PairControl.swift` |
-| Capture and output | `Microphones.swift`, `Sender.swift`, `receiver.swift` |
+| Capture and output | `Microphones.swift`, `AudioRouting.swift`, `Sender.swift`, `receiver.swift` |
 | Transport and recovery | `Transport.swift`, `Recovery.swift`, `BufferMode.swift` |
 | App and interface | `main.swift`, `Console.swift`, `MenuSummary.swift`, `Studio.swift`, `MicModel.swift`, `Language.swift` |
 
@@ -62,6 +82,8 @@ Run `bash tests/check.sh` with Python 3 and the Swift toolchain. The checks use 
 
 After building, run `bash tests/menu/run.sh` for popover tests, `bash tests/dock/run.sh` for window behavior, and `bash tests/setup/run.sh` for the pairing UI. These tests open windows in a graphical macOS session. Automated button presses need Accessibility access. Screenshot capture needs Screen Recording access. Generated artifacts stay in `build/` and `preview/`.
 
+Windows support is planned. See the [Windows implementation notes](docs/Windows.zh-Hans.md).
+
 ## License
 
-Copyright 2026 VoxLink contributors. Distributed under the [Apache License, Version 2.0](LICENSE). BlackHole and switchaudio-osx are separate projects with their own licenses. Neither is bundled here.
+Copyright 2026 VoxLink contributors. Distributed under the [Apache License, Version 2.0](LICENSE). [BlackHole](https://github.com/ExistentialAudio/BlackHole) is a separate project with its own license. It is installed independently.

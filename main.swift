@@ -406,9 +406,12 @@ func tick(){
   if dashboard.online || dashboard.peerName.isEmpty {microphones.load()}
  }
  guard paired,!sending,enabled,!quitting,worker==nil,retry<=Date() else{return}
- guard FileManager.default.isExecutableFile(atPath:"/opt/homebrew/bin/SwitchAudioSource") else {
-  dashboard.error="接收端需要安装 SwitchAudioSource 和 BlackHole 2ch。";return
+ let missingDriver="请在接收端安装 BlackHole 2ch，然后重新连接。"
+ guard AudioRouting.id(for: AudioRouting.loopback) != nil else {
+  if dashboard.error != missingDriver {dashboard.error=missingDriver}
+  return
  }
+ if dashboard.error == missingDriver {dashboard.error=""}
  let p=Process(),pipe=Pipe()
  p.executableURL=Bundle.main.executableURL!.deletingLastPathComponent().appendingPathComponent("receive")
  p.arguments=prefs.bool(forKey:"switchInput") ? [] : ["--no-switch"]

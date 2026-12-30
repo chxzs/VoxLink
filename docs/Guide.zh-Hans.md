@@ -1,14 +1,29 @@
 # VoxLink 使用指南
 
-VoxLink 在两台 Mac 之间共享麦克风。原 ProMic 用户升级时沿用原有配对、偏好设置、登录项标识和本地数据目录。新版程序路径为 `~/Applications/VoxLink.app`。
+耳机插在 MacBook Pro 上，会议却在 MacBook Air 上开？两台 Mac 都装上 VoxLink，就能在 Air 上使用 Pro 的麦克风。声音通过 Wi-Fi 直连或局域网传输，无需注册账号。
+
+**[下载 Mac 安装包](https://github.com/chxzs/VoxLink/releases/latest/download/VoxLink-macOS-arm64.dmg)** · [版本说明和校验值](https://github.com/chxzs/VoxLink/releases/latest) · [返回项目首页](../README.md)
 
 ## 安装与首次使用
 
-在两台 Apple 芯片 Mac 上安装 macOS 14 或更高版本，并准备带 macOS 26 SDK 的 Swift 工具链。接收端需要 BlackHole 2ch 和 Homebrew 的 switchaudio-osx。VoxLink 目前从 `/opt/homebrew/bin/SwitchAudioSource` 调用此工具。
+两台电脑都需要 Apple 芯片和 macOS 14 或更新版本。下载版无需安装 Xcode 或 Homebrew。只有接收端需要另装 [BlackHole 2ch](https://existential.audio/blackhole/) 虚拟音频驱动。
 
-在项目根目录运行 `bash build.sh`。退出旧版，将 `build/VoxLink.app` 放入「应用程序」后打开。在有麦克风的 Mac 上选择「共享麦克风」，在另一端选择「接收音频」。选中相同设备编号，核对两台 Mac 显示的六位配对码并分别确认。在接收端的听写或通话应用中选择 BlackHole 2ch。配对成功后，双方在线时会自动开始共享。
+> 本版使用本地签名，未经 Apple 公证。首次启动可能被 macOS 拦截。请先确认下载来自本项目的 GitHub Releases，并核对 SHA-256。校验值只能帮助核对文件是否一致。若来源不明、校验不符，或系统提示存在恶意软件，请停止安装。参阅 [Apple 安全说明](https://support.apple.com/zh-cn/102445)。
 
-如果不希望登录后自动恢复共享，请在控制台关闭「登录时启动」。升级自旧版时，保留原登录项指向的安装路径。应用使用本地签名，更新后 macOS 可能再次请求权限。
+1. **两台 Mac** 都打开 DMG，把 VoxLink 拖到「应用程序」，再推出磁盘映像。
+2. **接收端** 安装 BlackHole 的 2ch 版本。打开「系统设置 → 声音 → 输入」，确认能看到 BlackHole 2ch。
+3. 在两台 Mac 上打开 VoxLink。插着耳机或麦克风的 Mac 选择「共享麦克风」，需要使用声音的 Mac 选择「接收音频」。根据系统提示允许本地网络和麦克风权限。
+4. 选择相同的设备编号。确认两端显示的六位配对码一致、对方是你认识的设备，再分别点确认。两端在线时会开始共享。
+5. 在会议软件或语音输入应用中，将麦克风选为 **BlackHole 2ch**。对着共享端说话，观察接收端的音量条是否变化。
+
+点击顶部菜单栏的 VoxLink 图标，可以切换共享端的麦克风、检查网络和暂停共享。要立即停止采音，请在共享端点「暂停共享」或退出 VoxLink。
+
+## 升级和常见问题
+
+- **更新旧版**。先在两台 Mac 上退出 VoxLink，再覆盖原位置的应用。原 ProMic 用户应保留登录项指向的应用路径和本地配对目录。更新后系统可能再次请求权限。
+- **有电平但听写没有声音**。先确认听写应用本身选中了 BlackHole 2ch，并有麦克风权限。应用可能仍在用之前选定的输入。
+- **找不到另一台 Mac**。确认两台电脑的本地网络权限，尝试连接同一局域网。访客网络可能限制设备互相访问。
+- **不想登录后恢复共享**。在控制台关闭「登录时启动」。按 ⌘W 只会关闭控制台。
 
 ## 界面语言
 

@@ -6,21 +6,8 @@ guard let material=try? Data(contentsOf:FileManager.default.homeDirectoryForCurr
 let key=SymmetricKey(data:material)
 func proof(_ d:Data)->Data{Data(HMAC<SHA256>.authenticationCode(for:d,using:key))}
 
-func device(_ args:String...)->String{
- let p=Process(),pipe=Pipe()
- p.executableURL=URL(fileURLWithPath:"/opt/homebrew/bin/SwitchAudioSource")
- p.arguments=["-t","input"]+args;p.standardOutput=pipe
- do {try p.run()} catch {return ""};p.waitUntilExit()
- return String(data:pipe.fileHandleForReading.readDataToEndOfFile(),encoding:.utf8)!.trimmingCharacters(in:.whitespacesAndNewlines)
-}
-let name="BlackHole 2ch"
-func id()->AudioDeviceID? {
- for line in device("-a","-f","json").split(separator:"\n"){
- if let obj=try? JSONSerialization.jsonObject(with:Data(line.utf8)) as? [String:Any],obj["uid"] as? String=="BlackHole2ch_UID" {return UInt32(String(describing:obj["id"]!))}
- }
- return nil
-}
-guard var out=id() else {exit(1)}
+guard AudioRouting.id(for: AudioRouting.loopback) != nil else {exit(1)}
+var inputOverride = InputOverride()
 let compatiblePeer = (try? String(contentsOf:FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/ProMic/legacyPeer"),encoding:.utf8))?.trimmingCharacters(in:.whitespacesAndNewlines)
 var mode = Route(rawValue:CommandLine.arguments.last ?? "") ?? .auto
 let complete=CommandLine.arguments.contains("--speech")
@@ -49,10 +36,10 @@ var handover:RoutePicker?
 var applied=mode
 var c:NWConnection!
 var direct=false
-var previous="",last=Date(),started=false
+var last=Date(),started=false
 func finish()->Never{
  stopQueue()
- if !previous.isEmpty && previous != name && device("-c")==name {_=device("-s",previous)}
+ inputOverride.restore()
  exit(0)
 }
 func manualStop(){
@@ -105,7 +92,7 @@ var target=8
 var reserveUntil=now()+8
 var playSince=0.0
 var lastReturn=now(),lastPacket=now()
-var switched=false,minOffset=Double.infinity,feedback=0.0,peak = -90.0,jitter=0.0,prevOffset=Double.infinity
+var minOffset=Double.infinity,feedback=0.0,peak = -90.0,jitter=0.0,prevOffset=Double.infinity
 var drops=0
 func changeBuffer(_ mode:BufferMode){
  lock.lock()
@@ -182,11 +169,11 @@ func fill(_ queue:AudioQueueRef,_ b:AudioQueueBufferRef){
 func start(){
  var fmt=audioFormat(2);fmt.mSampleRate=48000
  guard AudioQueueNewOutput(&fmt,{_,queue,buf in fill(queue,buf)},nil,nil,nil,0,&aq)==0,let queue=aq else {finish()}
- var uid:CFString="BlackHole2ch_UID" as CFString
+ var uid:CFString=AudioRouting.loopback as CFString
  let err=withUnsafePointer(to:&uid){AudioQueueSetProperty(queue,kAudioQueueProperty_CurrentDevice,$0,8)}
  guard err==0 else {finish()}
  started=true
- if !switched && !CommandLine.arguments.contains("--no-switch"){previous=device("-c");_=device("-s",name);switched=true}
+ inputOverride.start(enabled: !CommandLine.arguments.contains("--no-switch"))
  signal(SIGPIPE,SIG_IGN)
 }
 func play(_ raw:Data,_ nonce:Data,_ seq:Int,_ length:Int){

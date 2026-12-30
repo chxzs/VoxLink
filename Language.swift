@@ -274,5 +274,5 @@ let translations:[String:(traditional:String,english:String)] = [
     "自动重连已关闭":("自動重新連線已關閉","Auto-reconnect off"),
     "点击重新连接以恢复接收":("按一下「重新連線」以恢復接收","Reconnect to receive audio."),
     "将在 %d 秒后重试":("將在 %d 秒後重試","Retrying in %d s"),
-    "接收端需要安装 SwitchAudioSource 和 BlackHole 2ch。":("接收端需安裝 SwitchAudioSource 和 BlackHole 2ch。","Install SwitchAudioSource and BlackHole 2ch on the receiver."),
+    "请在接收端安装 BlackHole 2ch，然后重新连接。":("請在接收端安裝 BlackHole 2ch，然後重新連線。","Install BlackHole 2ch on the receiver, then reconnect."),
 ]

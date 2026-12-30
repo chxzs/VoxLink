@@ -1,0 +1,30 @@
+VoxLink  •  macOS 14+  •  Apple silicon
+
+简体中文
+
+1. 两台 Mac 都把 VoxLink 拖到 Applications（应用程序），再推出磁盘映像。
+2. 只在接收端安装 BlackHole 2ch。安装后，在「系统设置 → 声音 → 输入」确认它已出现。
+   https://existential.audio/blackhole/
+3. 在有麦克风的 Mac 选择「共享麦克风」，另一台选择「接收音频」。
+4. 选择相同设备编号，确认两边六位配对码一致。允许麦克风和本地网络权限。
+5. 在接收端的听写或会议应用中选择 BlackHole 2ch 作为输入。
+
+两台 Mac 都确认后就会开始共享。关闭控制台不会停止采音。如需立即停止，请在共享端暂停共享或退出。
+本版本为本地签名，未经 Apple 公证。如果 macOS 拦截，请先核对下载来源和发布页的 SHA-256 校验值，阅读下方 Apple 安全说明。
+
+English
+
+1. Drag VoxLink to Applications on both Macs, then eject this disk image.
+2. Install BlackHole 2ch on the receiver only. Check System Settings → Sound → Input.
+   https://existential.audio/blackhole/
+3. Choose Share Microphone on the Mac with the mic, and Receive Audio on the other.
+4. Select the matching device ID. Confirm only if both six-digit codes match.
+   Allow local network and microphone access when prompted.
+5. In your dictation or meeting app, choose BlackHole 2ch as the microphone.
+
+Sharing starts after both Macs confirm. Closing the console leaves capture running.
+To stop immediately, pause sharing or quit on the sender.
+This build is ad hoc signed and not notarized. If macOS blocks it, verify the source and SHA-256 checksum and read Apple's guidance below.
+
+https://github.com/chxzs/VoxLink/releases
+https://support.apple.com/102445
