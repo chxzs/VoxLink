@@ -1,5 +1,9 @@
 VoxLink  •  macOS 14+  •  Apple silicon
 
+升级用户请先退出两端应用，在原位置覆盖安装，保留旧配对数据。首次打开后请检查「登录时启动」和系统权限。
+升級前請先結束兩端的 App，在原本的位置替換 App，保留舊配對資料。首次開啟後請檢查「登入時開啟」和系統權限。
+Upgrading? Quit both apps and replace them in place. Keep your pairing data. Check login settings and permissions after launch.
+
 简体中文
 
 1. 两台 Mac 都把 VoxLink 拖到 Applications（应用程序），再推出磁盘映像。

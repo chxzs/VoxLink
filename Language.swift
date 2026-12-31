@@ -75,6 +75,8 @@ struct LanguagePicker:View {
 
 // Keys are also the Simplified Chinese source text. Keep wire values and device names intact.
 let translations:[String:(traditional:String,english:String)] = [
+    "无法迁移配对数据。请保留原目录，检查文件权限后重新打开 VoxLink。":("無法移轉配對資料。請保留原始目錄，檢查檔案權限後重新打開 VoxLink。","Couldn’t migrate pairing data. Keep the original folder, check its permissions and reopen VoxLink."),
+    "无法迁移登录项。请在系统设置中检查登录时启动。":("無法移轉登入項目。請在系統設定中檢查登入時開啟。","Couldn’t migrate the login item. Check Login Items in System Settings."),
     "跟随系统":("跟隨系統","System Default"),
     "界面语言":("介面語言","Language"),
     "低延迟":("低延遲","Fast"),

@@ -1,5 +1,5 @@
 import Foundation
-let suite = "local.promic.buffer.tests." + UUID().uuidString
+let suite = "io.github.chxzs.voxlink.buffer.tests." + UUID().uuidString
 let store = UserDefaults(suiteName:suite)!
 defer {store.removePersistentDomain(forName:suite)}
 precondition(BufferMode.load(store) == .balanced)

@@ -32,7 +32,18 @@ func draw(_ n:Int)->Data {
  NSGraphicsContext.restoreGraphicsState()
  return rep.representation(using:.png,properties:[:])!
 }
+let catalog = URL(fileURLWithPath: "Assets.xcassets", isDirectory: true)
+let icons = catalog.appendingPathComponent("AppIcon.appiconset", isDirectory: true)
+try fm.createDirectory(at: icons, withIntermediateDirectories: true)
+let info: [String: Any] = ["author": "xcode", "version": 1]
+var images = [[String: String]]()
 for n in [16,32,128,256,512] {for s in 1...2 {
  let d=draw(n*s)
- try d.write(to:URL(fileURLWithPath:"VoxLink.iconset/icon_\(n)x\(n)"+(s==2 ? "@2x":"")+".png"))
+ let size = "\(n)x\(n)"
+ let filename = "icon_\(size)" + (s == 2 ? "@2x" : "") + ".png"
+ try d.write(to: URL(fileURLWithPath: "VoxLink.iconset/" + filename))
+ try d.write(to: icons.appendingPathComponent(filename))
+ images.append(["idiom": "mac", "size": size, "scale": "\(s)x", "filename": filename])
 }}
+try JSONSerialization.data(withJSONObject: ["info": info]).write(to: catalog.appendingPathComponent("Contents.json"))
+try JSONSerialization.data(withJSONObject: ["info": info, "images": images]).write(to: icons.appendingPathComponent("Contents.json"))

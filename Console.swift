@@ -2,14 +2,17 @@ import SwiftUI
 import AppKit
 import ServiceManagement
 
-var agent:String {sending ? "local.promic.send":"local.promic.receive"}
-// Existing installations use a role-specific LaunchAgent. Fresh copies
-// use the app's own login item and need no local installer or role marker.
-var hasLegacyLoginItem:Bool {
- let url=FileManager.default.homeDirectoryForCurrentUser
-    .appendingPathComponent("Library/LaunchAgents/").appendingPathComponent(agent+".plist")
- return FileManager.default.fileExists(atPath:url.path)
+private func jobURL(_ label: String) -> URL {
+    FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent("Library/LaunchAgents/").appendingPathComponent(label + ".plist")
 }
+// A role change does not replace the original login item.
+var agent: String {
+    let preferred = sending ? "local.voxlink.send" : "local.voxlink.receive"
+    let other = sending ? "local.voxlink.receive" : "local.voxlink.send"
+    return [preferred, other].first { FileManager.default.fileExists(atPath: jobURL($0).path) } ?? preferred
+}
+var hasLegacyLoginItem: Bool { FileManager.default.fileExists(atPath: jobURL(agent).path) }
 func loginCommand(_ command:String)->String? {
  let task=Process(),pipe=Pipe()
  task.executableURL=URL(fileURLWithPath:"/bin/launchctl")
@@ -24,7 +27,10 @@ func loginCommand(_ command:String)->String? {
 func loginEnabled()->Bool? {
  if !hasLegacyLoginItem {return SMAppService.mainApp.status == .enabled}
  guard let result=loginCommand("print-disabled") else{return nil}
- return !result.split(separator:"\n").contains{$0.contains("\""+agent+"\"") && $0.contains("disabled")}
+ if let disabled = VoxLinkConfiguration.disabled(agent, in: result) { return !disabled }
+ guard let data = try? Data(contentsOf: jobURL(agent)),
+       let job = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else { return nil }
+ return job["Disabled"] as? Bool != true
 }
 final class Dashboard:ObservableObject {
  @Published var switching=false

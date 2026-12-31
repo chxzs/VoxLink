@@ -19,7 +19,7 @@ class Controls:NSObject {
 let actions=Controls()
 let appIcon=NSImage(contentsOfFile:"../build/VoxLink.iconset/icon_128x128.png")!
 app.applicationIconImage=appIcon
-let suite = "local.promic.preview.\(UUID().uuidString)"
+let suite = "io.github.chxzs.voxlink.preview.\(UUID().uuidString)"
 let prefs=UserDefaults(suiteName:suite)!
 defer {prefs.removePersistentDomain(forName:suite)}
 prefs.register(defaults:["speechFirst":true,"autoRetry":true,"switchInput":true,"routeMode":"direct","bufferMode":"low","delay":2])

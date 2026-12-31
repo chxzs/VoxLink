@@ -33,7 +33,11 @@ Your headset is plugged into your MacBook Pro, but your meeting is on your MacBo
 3. **Pair** — Open VoxLink on both Macs. Choose **Share Microphone** on the Mac with the mic and **Receive Audio** on the other. Select the matching device ID. Confirm only if you recognize the other Mac and the six digits match on both screens. Grant microphone and local network access when prompted.
 4. **Use your mic** — Choose **BlackHole 2ch** as the input in your call or dictation app. Speak into the sender’s mic and check the input meter on the receiver.
 
-To update, quit VoxLink on both Macs and replace the app in its existing location. Keep your pairing data in place. The menu bar icon opens controls even when the console is closed.
+## Upgrading to 1.0.1
+
+Quit VoxLink on both Macs, replace each app in its existing location, eject the disk image and open the installed copy. Leave the old data in place. The first launch moves the old ProMic data folder to VoxLink and imports settings, including your microphone choice. Your existing pair can reconnect automatically. If both folders already exist, VoxLink keeps the new folder and leaves the old one untouched.
+
+The new app identity fixes the placeholder icon in the macOS microphone menu. macOS may ask for microphone and local network access again. The early per-user launch agents migrate with their login preference. If you used the standard macOS login item, check **Launch at Login** in the console on each Mac and re-enable it if needed.
 
 ## Choose a setup
 
@@ -58,7 +62,7 @@ Pairing starts sharing when both Macs are connected. An existing pair can reconn
 
 When **Preserve speech** is on, the sender may continue capturing for up to 60 seconds after the connection drops. Pausing on the sender clears its buffer. Resuming cannot recover audio lost to expiry, sleep or an app restart.
 
-Audio uses authenticated encryption. Paired Macs exchange their computer names and microphone information. Local pairing data lives under `~/Library/Application Support/ProMic` for compatibility. Never attach that directory, pairing files, audio or unredacted logs to an issue.
+Audio uses authenticated encryption. Paired Macs exchange their computer names and microphone information. Local pairing data lives under `~/Library/Application Support/VoxLink`. Never attach that directory, pairing files, audio or unredacted logs to an issue.
 
 ## Development
 
@@ -77,6 +81,7 @@ The app uses SwiftUI, AppKit, Core Audio, Network and CryptoKit. The receiver is
 | Discovery, pairing and control | `Routes.swift`, `Pairing.swift`, `PairControl.swift` |
 | Capture and output | `Microphones.swift`, `AudioRouting.swift`, `Sender.swift`, `receiver.swift` |
 | Transport and recovery | `Transport.swift`, `Recovery.swift`, `BufferMode.swift` |
+| Local data and upgrade logic | `Configuration.swift` |
 | App and interface | `main.swift`, `Console.swift`, `MenuSummary.swift`, `Studio.swift`, `MicModel.swift`, `Language.swift` |
 
 Run `bash tests/check.sh` with Python 3 and the Swift toolchain. The checks use synthetic PCM, disposable test identities and local network connections. They include a simulated ten-second outage and a byte-for-byte replay check.

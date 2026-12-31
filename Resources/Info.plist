@@ -9,9 +9,11 @@
 	<key>CFBundleExecutable</key>
 	<string>VoxLink</string>
 	<key>CFBundleIconFile</key>
-	<string>VoxLink.icns</string>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.ecoaudio.promic</string>
+	<string>io.github.chxzs.voxlink</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -23,9 +25,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>26</string>
+	<string>27</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSUIElement</key>

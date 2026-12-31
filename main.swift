@@ -2,12 +2,29 @@ import AppKit
 import CryptoKit
 let app=NSApplication.shared
 app.setActivationPolicy(.accessory)
-let dir=FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/ProMic")
+let config = VoxLinkConfiguration.current
+let prefs = UserDefaults.standard
+do {
+    try config.migrateStorage()
+    config.migratePreferences(from: prefs.persistentDomain(forName: "local.ecoaudio.promic") ?? [:], into: prefs)
+} catch {
+    let alert = NSAlert()
+    alert.messageText = L("无法迁移配对数据。请保留原目录，检查文件权限后重新打开 VoxLink。")
+    alert.runModal()
+    exit(0)
+}
+let dir = config.directory
 let pairURL = dir.appendingPathComponent("pair")
 let marker = dir.appendingPathComponent("sender")
 var paired = (try? Data(contentsOf:pairURL).count) == 32
 var sending=FileManager.default.fileExists(atPath:dir.appendingPathComponent("sender").path)
-let prefs=UserDefaults.standard
+do {
+    try config.migrateLoginItems(app: Bundle.main.bundleURL)
+} catch {
+    let alert = NSAlert()
+    alert.messageText = L("无法迁移登录项。请在系统设置中检查登录时启动。")
+    alert.runModal()
+}
 prefs.register(defaults:["autoRetry":true,"switchInput":true,"delay":2])
 prefs.set(BufferMode.load(prefs).rawValue,forKey:"bufferMode")
 var speechFirst:Bool {prefs.bool(forKey:"speechFirst")}

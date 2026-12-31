@@ -2,13 +2,13 @@ import AppKit
 import AVFoundation
 import Network
 import CryptoKit
-guard let material=try? Data(contentsOf:FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/ProMic/pair")),material.count==32 else {exit(1)}
+guard let material=try? Data(contentsOf:VoxLinkConfiguration.current.directory.appendingPathComponent("pair")),material.count==32 else {exit(1)}
 let key=SymmetricKey(data:material)
 func proof(_ d:Data)->Data{Data(HMAC<SHA256>.authenticationCode(for:d,using:key))}
 
 guard AudioRouting.id(for: AudioRouting.loopback) != nil else {exit(1)}
 var inputOverride = InputOverride()
-let compatiblePeer = (try? String(contentsOf:FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/ProMic/legacyPeer"),encoding:.utf8))?.trimmingCharacters(in:.whitespacesAndNewlines)
+let compatiblePeer = (try? String(contentsOf:VoxLinkConfiguration.current.directory.appendingPathComponent("legacyPeer"),encoding:.utf8))?.trimmingCharacters(in:.whitespacesAndNewlines)
 var mode = Route(rawValue:CommandLine.arguments.last ?? "") ?? .auto
 let complete=CommandLine.arguments.contains("--speech")
 var allowRetry=CommandLine.arguments.contains("--resume")
